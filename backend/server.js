@@ -1,4 +1,5 @@
 const express = require("express");
+require("./Database/database");   // <-- Add this line
 const router = require("./Router/router");
 const app = express();
 const path = require("path");
@@ -11,7 +12,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // Middlewares
 app.use(router);
 app.set("view engine", "hbs");
-app.set('views', path.join(__dirname, 'views'));
+app.set("views", path.join(__dirname, "views"));
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.listen(port, () => {
